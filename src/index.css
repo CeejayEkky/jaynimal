@@ -1,0 +1,278 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background: #0a0a0a;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #fff;
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.g-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.g-head h1 {
+  font-size: 2rem;
+  color: #fff;
+  text-align: center;
+}
+
+.stats {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  width: 100%;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #a1a1aa;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #818cf8;
+}
+
+.reset-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.reset-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.reset-btn:active {
+  transform: translateY(0);
+}
+
+.victory {
+  background: rgba(15, 23, 42, 0.95);
+  padding: 30px 50px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.victory h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.victory p {
+  font-size: 1.2rem;
+  color: #a1a1aa;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px; /* reduced */
+  max-width: 420px; /* MUCH smaller */
+  width: 100%;
+}
+
+.card {
+  aspect-ratio: 1;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  backface-visibility: hidden;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.card-front {
+  background: linear-gradient(to bottom, #0f172a, #0b0f1a);
+  color: white;
+  font-weight: bold;
+  font-size: 2rem;
+  z-index: 1;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-back {
+  background: #1e1e1e;
+  font-size: 2.4rem;
+  z-index: 0;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.card.flipped .card-front {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+.card.flipped .card-back {
+  opacity: 1;
+}
+
+.card.similar {
+  pointer-events: none;
+}
+
+.card.similar .card-back {
+  background: rgba(126, 211, 33, 0.2);
+  box-shadow: 0 0 20px rgba(126, 211, 33, 0.4);
+  border: 2px solid rgba(126, 211, 33, 0.5);
+}
+
+.card:hover:not(.similar):not(.flipped) .card-front {
+  transform: scale(1.05);
+}
+
+.card:active:not(.similar) {
+  transform: scale(0.95);
+}
+
+/* ===============================
+   RESPONSIVE MEMORY GAME FIX
+================================ */
+
+/* Small laptops (1366px and below) */
+@media (max-width: 1366px) {
+  .cards-grid {
+    max-width: 380px;
+    gap: 6px;
+  }
+
+  .card-front {
+    font-size: 1.8rem;
+  }
+
+  .card-back {
+    font-size: 2.2rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 340px;
+    gap: 6px;
+  }
+
+  .g-head {
+    max-width: 360px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(4, 1fr); /* still 4 like real memory games */
+    max-width: 300px;
+    gap: 5px;
+  }
+
+  .card-front {
+    font-size: 1.6rem;
+  }
+
+  .card-back {
+    font-size: 2rem;
+  }
+
+  .g-head h1 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+  .cards-grid {
+    max-width: 260px;
+    gap: 4px;
+  }
+
+  .card-front {
+    font-size: 1.4rem;
+  }
+
+  .card-back {
+    font-size: 1.8rem;
+  }
+}
